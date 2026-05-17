@@ -1,0 +1,162 @@
+<!-- sailor-list.html -->
+
+<div class="sailor-app">
+  <!-- ══════════════════════════════════════════
+       ENCABEZADO
+  ══════════════════════════════════════════ -->
+  <header class="sailor-header">
+    <div class="header-content">
+      <h1 class="title">☽ Sailor Senshi ☾</h1>
+      <p class="subtitle">Panel de gestión e impresión · Programación y Servicios Web</p>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       BOTONES DE EXPORTACIÓN
+  ══════════════════════════════════════════ -->
+  <section class="actions-section">
+    <h2 class="section-title">Opciones de exportación</h2>
+
+    <div class="btn-grid">
+      <!-- print-js: JSON -->
+      <button class="btn btn-rose" (click)="imprimirJSON()">
+        <span class="btn-icon">📋</span>
+        <span class="btn-label">Imprimir JSON</span>
+        <span class="btn-sub">print-js · type: json</span>
+      </button>
+
+      <!-- print-js: HTML -->
+      <button class="btn btn-pink" (click)="imprimirHTML()">
+        <span class="btn-icon">🖨️</span>
+        <span class="btn-label">Imprimir HTML</span>
+        <span class="btn-sub">print-js · type: html</span>
+      </button>
+
+      <!-- jsPDF directo -->
+      <button class="btn btn-amber" (click)="exportarPDF()">
+        <span class="btn-icon">📄</span>
+        <span class="btn-label">Exportar PDF</span>
+        <span class="btn-sub">jsPDF · tabla manual</span>
+      </button>
+
+      <!-- html2canvas + jsPDF -->
+      <!--<button class="btn btn-purple" (click)="exportarPDFCanvas()">
+        <span class="btn-icon">🎨</span>
+        <span class="btn-label">PDF con estilos</span>
+        <span class="btn-sub">html2canvas + jsPDF</span>
+      </button>-->
+
+      <!-- ExcelJS -->
+      <button class="btn btn-green" (click)="exportarExcel()">
+        <span class="btn-icon">📊</span>
+        <span class="btn-label">Exportar Excel</span>
+        <span class="btn-sub">ExcelJS · .xlsx</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TABLA PRINCIPAL (imprimible con HTML o canvas)
+  ══════════════════════════════════════════ -->
+  <section class="table-section">
+    <h2 class="section-title">Registro de guerreras</h2>
+
+    <!-- Este id es el que usa printJS type:'html' y html2canvas -->
+    <div id="printable-section">
+      <table class="sailor-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Senshi</th>
+            <th>Identidad Civil</th>
+            <th>Elemento</th>
+            <th>Poder</th>
+            <th>Estado</th>
+            <th>Equipo</th>
+            <th class="no-print">Imagen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!--*ngFor="let s of senshi"-->
+          @for (s of senshi; track s.id) {
+            <tr>
+              <td>{{ s.id }}</td>
+              <td class="name-cell">{{ s.nombre }}</td>
+              <td>{{ s.civil }}</td>
+              <td>{{ s.elemento }}</td>
+              <td>
+                <div class="power-wrap">
+                  <div
+                    class="power-bar"
+                    [style.width.%]="s.poder"
+                    [class.bar-high]="s.poder >= 90"
+                    [class.bar-mid]="s.poder >= 80 && s.poder < 90"
+                  ></div>
+                  <span class="power-label">{{ s.poder }}/100</span>
+                </div>
+              </td>
+              <td>
+                <span
+                  class="badge"
+                  [class.badge-active]="s.activa"
+                  [class.badge-inactive]="!s.activa"
+                >
+                  {{ s.activa ? 'Activa' : 'Inactiva' }}
+                </span>
+              </td>
+              <td>{{ s.equipo }}</td>
+              <!-- Botón imprimir imagen — sólo visible en pantalla -->
+              <td class="no-print">
+                <button
+                  class="btn-img"
+                  (click)="imprimirImagen(s.imagen, s.nombre)"
+                  title="Imprimir imagen de {{ s.nombre }}"
+                >
+                  🖼️ Imprimir
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td>No hay guerreras registradas.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <!-- /printable-section -->
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       GALERÍA DE IMÁGENES (print-js · type: image)
+  ══════════════════════════════════════════ -->
+  <section class="gallery-section">
+    <h2 class="section-title">Galería — Imprimir imagen individual</h2>
+    <p class="gallery-hint">
+      Hacé clic en cualquier carta para imprimir esa imagen con <code>print-js</code>.
+    </p>
+
+    <div class="gallery-grid">
+      <!--*ngFor="let s of senshi"-->
+      @for (s of senshi; track s.id) {
+        <div class="senshi-card" (click)="imprimirImagen(s.imagen, s.nombre)">
+          <div class="card-img-wrap">
+            <img
+              [src]="s.imagen"
+              [alt]="s.nombre"
+              class="card-img"
+              onerror="this.src = 'https://via.placeholder.com/160x200?text=☽'"
+            />
+          </div>
+          <div class="card-info">
+            <p class="card-name">{{ s.nombre }}</p>
+            <p class="card-civil">{{ s.civil }}</p>
+            <button class="btn-print-img">🖨️ Imprimir</button>
+          </div>
+        </div>
+      } @empty {
+        <p>No hay imágenes disponibles.</p>
+      }
+    </div>
+  </section>
+</div>

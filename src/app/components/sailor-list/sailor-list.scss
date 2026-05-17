@@ -1,0 +1,307 @@
+// sailor-list.scss
+// Tema: Sailor Moon · Paleta rosa/lila/dorado
+
+// ──────────────────────────────────────
+// Variables
+// ──────────────────────────────────────
+$rose:        #993556;
+$rose-light:  #FBEAF0;
+$rose-mid:    #ED93B1;
+$pink:        #FFB7C5;
+$purple:      #7F77DD;
+$purple-light:#EEEDFE;
+$amber:       #EF9F27;
+$amber-light: #FAEEDA;
+$green:       #3B6D11;
+$green-light: #EAF3DE;
+$text-dark:   #2C2420;
+$text-mid:    #6B5B6E;
+$text-light:  #A89DB0;
+$white:       #FFFFFF;
+$border:      rgba(237, 147, 177, 0.3);
+
+// ──────────────────────────────────────
+// Layout general
+// ──────────────────────────────────────
+.sailor-app {
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  color: $text-dark;
+  background: #FDF8FC;
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+// ──────────────────────────────────────
+// Header
+// ──────────────────────────────────────
+.sailor-header {
+  background: linear-gradient(135deg, #FBEAF0 0%, #EEEDFE 100%);
+  border-bottom: 1px solid $border;
+  padding: 2rem 2rem 1.5rem;
+  text-align: center;
+
+  .title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $rose;
+    letter-spacing: 0.05em;
+    margin: 0 0 6px;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    color: $text-mid;
+    margin: 0;
+  }
+}
+
+// ──────────────────────────────────────
+// Secciones
+// ──────────────────────────────────────
+.actions-section,
+.table-section,
+.gallery-section {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $text-light;
+  margin: 0 0 1rem;
+}
+
+// ──────────────────────────────────────
+// Botones de exportación
+// ──────────────────────────────────────
+.btn-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  min-width: 160px;
+
+  &:hover  { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  &:active { transform: scale(0.97); }
+
+  .btn-icon  { font-size: 1.4rem; line-height: 1; }
+  .btn-label { font-size: 0.9rem; font-weight: 700; }
+  .btn-sub   { font-size: 0.72rem; opacity: 0.75; }
+
+  &.btn-rose   { background: $rose-light;   border-color: $rose-mid;  color: $rose;   }
+  &.btn-pink   { background: #FFF0F5;        border-color: $pink;      color: #A0405A; }
+  &.btn-amber  { background: $amber-light;   border-color: $amber;     color: #6B3C08; }
+  &.btn-purple { background: $purple-light;  border-color: $purple;    color: #3C3489; }
+  &.btn-green  { background: $green-light;   border-color: #97C459;    color: $green;  }
+}
+
+// ──────────────────────────────────────
+// Tabla
+// ──────────────────────────────────────
+.sailor-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(153, 53, 86, 0.08);
+  font-size: 0.875rem;
+
+  thead tr {
+    background: linear-gradient(90deg, $rose-light, $purple-light);
+  }
+
+  th {
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: $rose;
+    text-transform: uppercase;
+    border-bottom: 1px solid $border;
+  }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    color: $text-dark;
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody tr:hover { background: #FDF4F8; }
+}
+
+.name-cell { font-weight: 700; color: $rose; }
+
+// ── Barra de poder
+.power-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+}
+
+.power-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: $rose-mid;
+  transition: width 0.6s ease;
+  flex: 1;
+  max-width: 80px;
+
+  &.bar-high { background: #7DC87D; }
+  &.bar-mid  { background: $amber; }
+}
+
+.power-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: $text-mid;
+  min-width: 40px;
+}
+
+// ── Badges de estado
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+  letter-spacing: 0.04em;
+
+  &.badge-active   { background: #EAF3DE; color: $green; }
+  &.badge-inactive { background: $purple-light; color: #3C3489; }
+}
+
+// ── Botón imprimir imagen en tabla
+.btn-img {
+  background: $rose-light;
+  border: 1px solid $rose-mid;
+  border-radius: 8px;
+  color: $rose;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: #F4C0D1; }
+}
+
+// ──────────────────────────────────────
+// Galería de imágenes
+// ──────────────────────────────────────
+.gallery-hint {
+  font-size: 0.85rem;
+  color: $text-mid;
+  margin: -0.5rem 0 1rem;
+
+  code {
+    background: $rose-light;
+    color: $rose;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+  }
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.senshi-card {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.18s, box-shadow 0.18s;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(153, 53, 86, 0.15);
+  }
+
+  .card-img-wrap {
+    height: 150px;
+    background: linear-gradient(135deg, $rose-light, $purple-light);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-info {
+    padding: 10px 8px;
+  }
+
+  .card-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: $rose;
+    margin: 0 0 2px;
+  }
+
+  .card-civil {
+    font-size: 0.72rem;
+    color: $text-light;
+    margin: 0 0 8px;
+  }
+
+  .btn-print-img {
+    background: $rose-light;
+    border: 1px solid $rose-mid;
+    border-radius: 8px;
+    color: $rose;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.15s;
+
+    &:hover { background: #F4C0D1; }
+  }
+}
+
+// ──────────────────────────────────────
+// Clase no-print: oculta en impresión
+// ──────────────────────────────────────
+@media print {
+  .no-print { display: none !important; }
+  .actions-section { display: none !important; }
+  .gallery-section { display: none !important; }
+  .sailor-header .subtitle { display: none; }
+
+  .sailor-table {
+    box-shadow: none;
+    font-size: 11px;
+  }
+}
